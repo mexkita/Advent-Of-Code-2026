@@ -9,17 +9,21 @@ public class Puzzle_1 {
 
     public static void main(String[] args) throws IOException {
 
-        // List<String> input = Files.readAllLines(Path.of("input.txt"));
-        List<String> input = Files.readAllLines(Path.of("day1", "input.txt"));
+        // Read input, store in a list
+        List<String> input = Files.readAllLines(Path.of("input.txt"));
 
+        // Save the frequency of each number in a map, key is the number, value is the
+        // frequency
         Map<Integer, Integer> counter = new HashMap<>();
 
+        // Count the frequency of each number in the input
         for (String line : input) {
             Integer key = Integer.parseInt(line);
             Integer value = counter.getOrDefault(key, 0);
             counter.put(key, value + 1);
         }
 
+        // Get the top 3 most frequent numbers
         List<Integer> top3 = counter.entrySet().stream()
                 .sorted((e1, e2) -> e2.getValue().compareTo(e1.getValue()))
                 .limit(3)
